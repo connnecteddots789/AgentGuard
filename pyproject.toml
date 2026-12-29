@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentguard-index"
+version = "0.1.0"
+description = "Local pre-commit checks for credentials, risky commands and code patterns"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+agentguard = "agentguard:main"
+
+[tool.setuptools]
+py-modules = ["agentguard"]
