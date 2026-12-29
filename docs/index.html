@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; form-action 'none'; base-uri 'none'"><title>AgentGuard · Security playground</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand"><span class="logo" aria-hidden="true">◇</span>AgentGuard</div><div class="header-links"><span class="badge hide-small"><span class="dot"></span>Local-only</span><a href="https://github.com/connnecteddots789/AgentGuard">GitHub ↗</a></div></header><main>
+<div class="intro"><div><h1>Review before you commit.</h1><p>Scan source files for potential credentials, risky commands and code that needs review. Start with the synthetic example or add your own files.</p></div><button id="demo" class="subtle">↻ Load example</button></div>
+<div class="grid"><section class="panel"><div class="panel-header"><h2>Scan input</h2><span class="badge" id="file-count">0 files</span></div><div class="pad">
+<label class="drop" id="drop" for="upload">＋ Choose or drop text files <input id="upload" type="file" multiple hidden></label>
+<div id="files" class="file-list"></div>
+<div class="field"><label for="filename">File name</label><input id="filename" placeholder="main.py" maxlength="240"></div>
+<div class="field"><label for="source">Source preview / editor</label><textarea id="source" class="code" spellcheck="false" placeholder="Paste source here. It will never be executed."></textarea></div>
+<div class="toolbar"><button id="add">＋ New file</button><button class="primary" id="scan">Run scan</button><button id="clear" class="subtle">Clear</button></div>
+<div id="input-message" class="notice" role="status"></div></div></section>
+<section class="panel"><div class="panel-header"><h2>Scan results</h2><button class="subtle" id="download" disabled>↓ JSON report</button></div><div class="pad"><div class="stats"><div class="stat"><strong id="scanned">0</strong><span>Files scanned</span></div><div class="stat"><strong class="high" id="high">0</strong><span>High risk</span></div><div class="stat"><strong class="review" id="review">0</strong><span>Needs review</span></div></div><div class="status" id="status" role="status">Ready to scan.</div><div class="section-title"><h2>Findings</h2><label class="muted">Filter <select id="filter"><option value="all">All levels</option><option value="high">High</option><option value="review">Review</option></select></label></div><div id="findings" aria-live="polite"><div class="empty">Run a scan to see findings.</div></div></div></section></div>
+<div class="foot"><span>Browser playground uses lightweight text heuristics. The Python CLI performs Git-index and Python AST analysis.</span><span>MIT · Open source</span></div>
+</main><script src="app.js" defer></script></body></html>

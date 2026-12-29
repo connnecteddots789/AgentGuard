@@ -4,6 +4,12 @@
 
 AgentGuard reads snapshots from the Git index. If you staged a token and then removed it in your editor, the staged copy still gets flagged. Source lines and matched values stay out of diagnostics. No API key, model or third-party runtime library is required.
 
+## Interactive playground
+
+Try the interactive security scanner with synthetic examples, text-file uploads, a findings dashboard and JSON export. Browser scanning uses text heuristics rather than the CLI's Git index and Python AST analysis.
+
+[Open the browser playground](https://connnecteddots789.github.io/AgentGuard/). To run it locally, serve the `docs/` directory with `python -m http.server 8000 --directory docs` and open `http://localhost:8000/`. Files are processed in the browser; review anything you export.
+
 ## Try it in a minute
 
 Use Python 3.10+ and Git 2.31+. From the extracted project folder run
